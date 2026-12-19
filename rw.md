@@ -1,6 +1,6 @@
 ---
 description: rw — merge the current worktree branch into its base branch, remove the worktree and branch, tidy this work's memory entries, then mark the session done (ast). Use when the user says "머지, 워크트리 정리", "브랜치, 워크트리 정리", "병합하고 정리", "develop에 병합해줘", "마무리해줘".
-argument-hint: [base-branch] [--squash] [--pr] [--no-push] [--keep-branch]
+argument-hint: "[base-branch] [--squash] [--pr] [--no-push] [--keep-branch]"
 ---
 
 # /rw — merge & remove worktree
