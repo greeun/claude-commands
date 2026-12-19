@@ -48,7 +48,7 @@ Arguments: `$ARGUMENTS`
      Show at most 15 rows; say how many were omitted.
    - Table 2 `워크트리`: `표시 | 저장소 | 브랜치 | 미커밋 | 마지막 커밋`.
      Only rows with at least one flag.
-   - Then up to 3 lines `권장 조치:` with concrete commands the user can
+   - Then `권장 조치:` for the items that need action, with concrete commands the user can
      run, e.g. `ast resume <id>` for a waiting session, or "해당 세션에서
      /rw 실행" for a merged-but-present worktree. Never run them yourself.
    - If nothing needs attention, answer in one sentence.
@@ -59,4 +59,5 @@ Arguments: `$ARGUMENTS`
   or anything that writes.
 - A worktree that belongs to a live session (`isLive` = true and same cwd)
   is reported, never suggested for removal.
-- Keep the report under 40 lines; this command is meant to run often.
+- This command runs often, so keep the report scannable: what needs the user
+  first, and no detail that does not change what they would do next.
