@@ -27,8 +27,10 @@ Arguments: `$ARGUMENTS`
 
 2. **Detect the base branch**
    - Use `$ARGUMENTS` when given.
-   - Otherwise use, in order: the branch checked out in the main worktree,
-     `develop` if it exists, else `main`, else `master`.
+   - Otherwise use the branch checked out in the main worktree, unless it is
+     `main` or `master`; then use `develop` if it exists.
+   - If the base is `main` or `master` (given or detected), or no base is
+     found, stop and report it. Merging into `main` happens only in `/release`.
    - State the detected base branch to the user before proceeding.
 
 3. **Check for uncommitted changes**
@@ -103,6 +105,7 @@ Arguments: `$ARGUMENTS`
 ## Rules
 
 - Never run `git push --force`, `git reset --hard`, or `git checkout -- .`.
+- Never merge into `main` or `master`, and open no pull request against them.
 - Never delete a branch that is not fully merged (`git branch -D` is
   forbidden without explicit user approval).
 - Do not run tests or lint here; that is the job of `/release` or the
